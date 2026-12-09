@@ -15,7 +15,6 @@ ARG VCFTOOLS_SHA256=b9e0e1c3e86533178edb35e02c6c4de9764324ea0973bebfbb747018c2d2
 ENV SOFT=/soft
 ENV DEBIAN_FRONTEND=noninteractive
 
-# General build and runtime dependencies are installed before specialized software.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         build-essential \
@@ -34,7 +33,6 @@ RUN apt-get update \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# libdeflate 1.27, released 2026-12-01.
 RUN set -eux; \
     curl --fail --location --retry 3 \
         "https://github.com/ebiggers/libdeflate/releases/download/v${LIBDEFLATE_VERSION}/libdeflate-${LIBDEFLATE_VERSION}.tar.gz" \
@@ -55,7 +53,6 @@ RUN set -eux; \
     cmake --install "/tmp/libdeflate-${LIBDEFLATE_VERSION}/build"; \
     rm -rf /tmp/libdeflate.tar.gz "/tmp/libdeflate-${LIBDEFLATE_VERSION}"
 
-# HTSlib 1.25, released 2026-10-27; built with the external libdeflate 1.27.
 RUN set -eux; \
     curl --fail --location --retry 3 \
         "https://github.com/samtools/htslib/releases/download/${HTSLIB_VERSION}/htslib-${HTSLIB_VERSION}.tar.bz2" \
@@ -75,7 +72,6 @@ RUN set -eux; \
     make install; \
     rm -rf /tmp/htslib.tar.bz2 "/tmp/htslib-${HTSLIB_VERSION}"
 
-# SAMtools 1.25, released 2026-10-27.
 RUN set -eux; \
     curl --fail --location --retry 3 \
         "https://github.com/samtools/samtools/releases/download/${SAMTOOLS_VERSION}/samtools-${SAMTOOLS_VERSION}.tar.bz2" \
@@ -92,7 +88,6 @@ RUN set -eux; \
     make install; \
     rm -rf /tmp/samtools.tar.bz2 "/tmp/samtools-${SAMTOOLS_VERSION}"
 
-# BCFtools 1.25, released 2026-10-27.
 RUN set -eux; \
     curl --fail --location --retry 3 \
         "https://github.com/samtools/bcftools/releases/download/${BCFTOOLS_VERSION}/bcftools-${BCFTOOLS_VERSION}.tar.bz2" \
@@ -109,7 +104,6 @@ RUN set -eux; \
     make install; \
     rm -rf /tmp/bcftools.tar.bz2 "/tmp/bcftools-${BCFTOOLS_VERSION}"
 
-# VCFtools 0.1.17, released 2025-05-15.
 RUN set -eux; \
     curl --fail --location --retry 3 \
         "https://github.com/vcftools/vcftools/releases/download/v${VCFTOOLS_VERSION}/vcftools-${VCFTOOLS_VERSION}.tar.gz" \
@@ -136,7 +130,6 @@ ENV PATH="${SOFT}/vcftools-${VCFTOOLS_VERSION}/bin:${SOFT}/bcftools-${BCFTOOLS_V
     BCFTOOLS="${SOFT}/bcftools-${BCFTOOLS_VERSION}/bin/bcftools" \
     VCFTOOLS="${SOFT}/vcftools-${VCFTOOLS_VERSION}/bin/vcftools"
 
-# Fail the image build if any principal executable cannot start.
 RUN set -eux; \
     libdeflate-gzip -V; \
     htsfile --version; \
