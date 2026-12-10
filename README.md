@@ -28,15 +28,25 @@
 
 ## Сборка Docker-образа
 
-Выполните команду из корня репозитория:
+Выполните команду из корня репозитория.
+
+Bash:
 
 ```bash
 docker build --tag fmba-bioinfo:latest .
 ```
 
+PowerShell:
+
+```powershell
+docker build --tag fmba-bioinfo:latest .
+```
+
 ## Запуск Docker-образа в интерактивном режиме
 
-Запуск с монтированием текущего каталога в `/data` контейнера:
+Запуск с монтированием текущего каталога в `/data` контейнера.
+
+Bash:
 
 ```bash
 docker run --rm --interactive --tty \
@@ -44,11 +54,25 @@ docker run --rm --interactive --tty \
   fmba-bioinfo:latest bash
 ```
 
-В PowerShell используется та же подстановка `${PWD}`. После запуска откроется интерактивный Bash; рабочим каталогом будет `/data`.
+PowerShell:
 
-Если монтирование каталога не требуется:
+```powershell
+docker run --rm --interactive --tty `
+  --volume "${PWD}:/data" `
+  fmba-bioinfo:latest bash
+```
+
+После запуска откроется интерактивный Bash; рабочим каталогом будет `/data`. В PowerShell символ продолжения команды на следующей строке — обратный апостроф `` ` ``, а не `\`.
+
+Если монтирование каталога не требуется, в Bash выполните:
 
 ```bash
+docker run --rm --interactive --tty fmba-bioinfo:latest bash
+```
+
+В PowerShell:
+
+```powershell
 docker run --rm --interactive --tty fmba-bioinfo:latest bash
 ```
 
@@ -66,10 +90,19 @@ tabix --version
 libdeflate-gzip -V
 ```
 
-Также можно проверить образ без входа в интерактивный режим:
+Также можно проверить образ без входа в интерактивный режим.
+
+Bash:
 
 ```bash
 docker run --rm fmba-bioinfo:latest bash -c \
+  'samtools --version && bcftools --version && vcftools --help >/dev/null'
+```
+
+PowerShell:
+
+```powershell
+docker run --rm fmba-bioinfo:latest bash -c `
   'samtools --version && bcftools --version && vcftools --help >/dev/null'
 ```
 

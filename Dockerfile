@@ -1,6 +1,5 @@
 FROM ubuntu:22.04
 
-# Fixed upstream releases (versions and SHA-256 checksums of release archives).
 ARG LIBDEFLATE_VERSION=1.27
 ARG LIBDEFLATE_SHA256=fd87458fadf2cbac51d66762c81f41ed7c7a2bb42047f3c4e6cb74675bae9c72
 ARG HTSLIB_VERSION=1.25
@@ -130,14 +129,24 @@ ENV PATH="${SOFT}/vcftools-${VCFTOOLS_VERSION}/bin:${SOFT}/bcftools-${BCFTOOLS_V
     BCFTOOLS="${SOFT}/bcftools-${BCFTOOLS_VERSION}/bin/bcftools" \
     VCFTOOLS="${SOFT}/vcftools-${VCFTOOLS_VERSION}/bin/vcftools"
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY convert_fp_snps.py /usr/local/bin/convert_fp_snps.py
+
 RUN set -eux; \
+    chmod +x /usr/local/bin/convert_fp_snps.py; \
     libdeflate-gzip -V; \
     htsfile --version; \
     bgzip --version; \
     tabix --version; \
     samtools --version; \
     bcftools --version; \
-    vcftools --help >/dev/null
+    vcftools --help >/dev/null; \
+    python3 --version; \
+    convert_fp_snps.py --help >/dev/null
 
 WORKDIR /data
 CMD ["bash"]
